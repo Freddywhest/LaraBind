@@ -1,0 +1,26 @@
+{
+    "name": "larabind/laravel-acceptance",
+    "license": "MIT",
+    "require": {
+        "laravel/framework": "^13.46",
+        "inertiajs/inertia-laravel": "^2.0 || ^3.0",
+        "roddy/larabind": "dev-main"
+    },
+    "config": {
+        "allow-plugins": false
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../..",
+            "options": {
+                "symlink": true,
+                "reference": "config",
+                "versions": {
+                    "roddy/larabind": "dev-main"
+                }
+            }
+        }
+    ],
+    "description": "Isolated Laravel and Inertia integration acceptance application"
+}

@@ -1,0 +1,20 @@
+[package]
+name = "larabind-model-test"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+path = "lib.rs"
+crate-type = ["cdylib"]
+
+[workspace]
+
+[dependencies]
+larabind-rust-adapter = { path = "../../../../adapters/rust" }
+laravel-rust = { version = "=0.3.0", default-features = false, features = ["database-sqlite"] }
+laravel_database = { package = "laravel-rust-database", version = "=0.3.0", default-features = false, features = ["database-sqlite"] }
+tokio = { version = "=1.54.1", features = ["rt", "time"] }
+
+[profile.dev]
+debug = 0

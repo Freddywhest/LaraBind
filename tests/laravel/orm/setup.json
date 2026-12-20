@@ -1,0 +1,8 @@
+{
+    "project": "project.json",
+    "output": "../../../target/laravel/orm",
+    "extension": "../../../target/interop/larabind.so",
+    "rust_manifest": "rust/Cargo.toml",
+    "go_module": "go",
+    "modes": {"rust": "official", "go": "official"}
+}

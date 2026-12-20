@@ -1,0 +1,26 @@
+# Generated application artifacts
+/larabind/build/
+/larabind/bindings/
+/larabind/cache/
+/larabind/runtime/
+
+# Local build and dependency trees
+target/
+vendor/
+node_modules/
+*.dSYM/
+*.so
+*.so.*
+*.dylib
+*.dll
+*.pdb
+
+# Local configuration and test output
+.env
+.env.*
+!.env.example
+coverage/
+.phpunit.result.cache
+.DS_Store
+
+__pycache__/

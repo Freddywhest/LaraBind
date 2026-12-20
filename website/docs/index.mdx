@@ -1,0 +1,31 @@
+---
+title: LaraBind
+sidebar_label: Overview
+slug: /
+hide_title: true
+hide_table_of_contents: true
+description: Install precompiled Rust and Go modules and use them from PHP or Laravel.
+---
+
+<div className="lb-hero">
+  <img src="/img/layers.svg" alt="" />
+  <div className="lb-kicker">RODDY/LARABIND · PHP PACKAGE</div>
+  <h1>Call Rust and Go from PHP.</h1>
+  <p>Use typed PHP methods to run precompiled native modules inside your application process. Keep your controllers, sessions and queues in Laravel.</p>
+  <a href="/installation/">Install LaraBind →</a>
+</div>
+
+## Choose a starting point
+
+<div className="lb-grid">
+  <a href="/first-call/"><strong>Plain PHP ↗</strong><span>Open a verified bundle, call two native functions and release the runtime.</span></a>
+  <a href="/laravel/"><strong>Laravel ↗</strong><span>Import typed Rust and Go services into your Laravel controllers.</span></a>
+  <a href="/bindings/"><strong>Explore a bundle ↗</strong><span>Find the methods, data types and language modules included in your release.</span></a>
+  <a href="/deployment/"><strong>Deploy an update ↗</strong><span>Verify the binaries, switch workers and keep a rollback path.</span></a>
+</div>
+
+## What ships together
+
+The Composer package **roddy/larabind** supplies the PHP integration. A matching host SDK provides the runtime. The application bundle supplies generated PHP methods and the precompiled Rust library, Go library or both. No Rust, Go or C compiler is needed on your application host.
+
+**Pre-release.** Public downloads are pending. The following instructions assume you have a trusted release kit. Check [compatibility](/compatibility/) before installing.

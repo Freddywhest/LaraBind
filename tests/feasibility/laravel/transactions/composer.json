@@ -1,0 +1,12 @@
+{
+    "name": "larabind/transaction-feasibility",
+    "description": "Isolated LaraBind SQLite transaction fixture",
+    "license": "MIT",
+    "require": {
+        "illuminate/database": "13.46.0"
+    },
+    "config": {
+        "allow-plugins": false,
+        "sort-packages": true
+    }
+}

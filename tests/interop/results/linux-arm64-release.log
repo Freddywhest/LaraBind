@@ -1,0 +1,208 @@
+Linux aarch64
+glibc 2.41
+cc (Debian 14.2.0-19) 14.2.0
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: aarch64-unknown-linux-gnu
+release: 1.100.1
+LLVM version: 23.1.5
+go version go1.27.5 linux/arm64
+PHP 8.5.12 (cli) (built: Nov  5 2026 07:20:29) (NTS)
+Copyright (c) The PHP Group
+Built by https://github.com/docker-library/php
+Zend Engine v4.5.12, Copyright (c) Zend Technologies
+    with Zend OPcache v8.5.12, Copyright (c), by Zend Technologies
+Configuring for:
+PHP Version:             8.5
+PHP Api Version:         20250925
+Zend Module Api No:      20250925
+Zend Extension Api No:   420250925
+PHP 8.5.12 (fpm-fcgi) (built: Nov  5 2026 07:20:29) (NTS)
+Copyright (c) The PHP Group
+Built by https://github.com/docker-library/php
+Zend Engine v4.5.12, Copyright (c) Zend Technologies
+    with Zend OPcache v8.5.12, Copyright (c), by Zend Technologies
+ZTS=0 ffi=1 ffi.enable=preload
+   Compiling polybind-rust-adapter v0.1.0 (/work/adapters/rust)
+   Compiling polybind-core v0.1.0 (/work/core)
+   Compiling polybind-interop-rust v0.1.0 (/work/tests/interop/rust)
+    Finished `release` profile [optimized] target(s) in 0.30s
+    Finished `release` profile [optimized] target(s) in 0.00s
+C/C++ header checks and C-to-Rust ABI fixture passed.
+Host allocation faults recovered and tracked allocations returned to zero.
+FFI policy denied loading as requested
+
+thread '<unnamed>' (990) panicked at tests/interop/rust/src/lib.rs:104:28:
+fixture panic
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+extension: six directions, same PID 990, context 1, scalar and binary, nested errors and stale scope passed
+{
+  "profile": "release",
+  "layouts": {
+    "aggregate": {
+      "build_seconds": [
+        1.891,
+        1.873
+      ],
+      "artifacts": [
+        {
+          "name": "go.so",
+          "bytes": 1477544,
+          "defined_global_symbols": 58,
+          "sha256": "06ba6a0fccb960cf8b28a8c4fe6c4dd98fcb808455ff6baf6221dc5076a3a5dd"
+        },
+        {
+          "name": "rust.so",
+          "bytes": 465480,
+          "defined_global_symbols": 1,
+          "sha256": "aa8971682f11e688412c9e22ad3aad53ba4f67e30fcea5b8f283d1110d7cfcbc"
+        }
+      ],
+      "cli": {
+        "extension": {
+          "samples": 12,
+          "median_load_ms": 0.175,
+          "median_peak_rss_mib": 32.182
+        },
+        "ffi": {
+          "samples": 12,
+          "median_load_ms": 0.163,
+          "median_peak_rss_mib": 32.121
+        }
+      }
+    },
+    "split": {
+      "build_seconds": [
+        2.146,
+        2.342
+      ],
+      "artifacts": [
+        {
+          "name": "go-secondary.so",
+          "bytes": 1477544,
+          "defined_global_symbols": 58,
+          "sha256": "cedcca9de1872efd4cd18cfc0b24d465eb167ca47da15b3161de91bc4500edf4"
+        },
+        {
+          "name": "go.so",
+          "bytes": 1477544,
+          "defined_global_symbols": 58,
+          "sha256": "7cb08c6eaec472fe9cddf0a6133a3a6453f9eb0e8da7e86dd84f1fb633a39995"
+        },
+        {
+          "name": "rust-secondary.so",
+          "bytes": 457024,
+          "defined_global_symbols": 1,
+          "sha256": "1b55e57bf3813b2cb893c66306269673ae7797f6f0438b113d287bff34126cd1"
+        },
+        {
+          "name": "rust.so",
+          "bytes": 465128,
+          "defined_global_symbols": 1,
+          "sha256": "3dcd38f2299df24316463d556e62c52a7db70b1092b7904c8722888a1a372a7a"
+        }
+      ],
+      "cli": {
+        "extension": {
+          "samples": 12,
+          "median_load_ms": 0.337,
+          "median_peak_rss_mib": 38.17
+        },
+        "ffi": {
+          "samples": 12,
+          "median_load_ms": 0.328,
+          "median_peak_rss_mib": 38.033
+        }
+      }
+    }
+  }
+}
+
+target/release/libpolybind_core.so
+  Class:                             ELF64
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+
+target/interop/host.so
+  Class:                             ELF64
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libpolybind_core.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../release]
+
+target/interop/polybind.so
+  Class:                             ELF64
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [host.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
+
+target/interop/packaging/aggregate/go.so
+  Class:                             ELF64
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+
+target/interop/packaging/aggregate/rust.so
+  Class:                             ELF64
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+
+target/interop/packaging/split/go-secondary.so
+  Class:                             ELF64
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+
+target/interop/packaging/split/go.so
+  Class:                             ELF64
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+
+target/interop/packaging/split/rust-secondary.so
+  Class:                             ELF64
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+
+target/interop/packaging/split/rust.so
+  Class:                             ELF64
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+
+Linux FPM: aggregate extension
+FPM extension: 120 successful requests across 3 worker generations
+PHP exit and guarded bailout verified. The originating worker handled the next request.
+
+Linux FPM: aggregate ffi
+FPM ffi: 120 successful requests across 3 worker generations
+
+Linux FPM: split extension
+FPM extension: 120 successful requests across 3 worker generations
+PHP exit and guarded bailout verified. The originating worker handled the next request.
+
+Linux FPM: split ffi
+FPM ffi: 120 successful requests across 3 worker generations
+
+thread '<unnamed>' (5813) panicked at tests/interop/rust/src/lib.rs:104:28:
+fixture panic
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+extension: six directions, same PID 5813, context 1, scalar and binary, nested errors and stale scope passed
+
+thread '<unnamed>' (5823) panicked at tests/interop/rust/src/lib.rs:104:28:
+fixture panic
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+ffi: six directions, same PID 5823, context 1, scalar and binary, nested errors and stale scope passed
+Relocated ELF dependency and six-direction fixtures passed for both backends.

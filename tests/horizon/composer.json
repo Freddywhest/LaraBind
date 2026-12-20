@@ -1,0 +1,23 @@
+{
+    "name": "larabind/horizon-acceptance",
+    "description": "Isolated Redis and Horizon compatibility tests",
+    "license": "MIT",
+    "require": {
+        "laravel/framework": "^13.46",
+        "laravel/horizon": "^5.0",
+        "predis/predis": "^3.0",
+        "roddy/larabind": "dev-main"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../..",
+            "options": {
+                "symlink": true,
+                "reference": "config",
+                "versions": {"roddy/larabind": "dev-main"}
+            }
+        }
+    ],
+    "config": {"allow-plugins": false}
+}

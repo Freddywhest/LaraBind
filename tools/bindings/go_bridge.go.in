@@ -1,0 +1,194 @@
+package main
+
+/*
+#include "bridge.h"
+// Address-only identity of the current native thread. Never dereference it in Go.
+static inline uintptr_t lb_thread(void) {
+    static _Thread_local unsigned char marker;
+    return (uintptr_t)&marker;
+}
+*/
+import "C"
+
+import (
+	"fmt"
+	"runtime"
+	"sync/atomic"
+	"unsafe"
+
+	"larabind.local/go-adapter/binding"
+)
+
+type scalar = binding.Scalar
+
+type exportFailure struct{}
+
+func (exportFailure) Error() string { return "Go export returned an error" }
+
+// BindingCall belongs to the current synchronous invocation.
+type BindingCall struct {
+	state  unsafe.Pointer
+	engine *C.pb_engine
+	scope  C.uint64_t
+}
+
+// The callback runs on the calling C thread. Reject escaped callers and
+// foreign goroutines before touching engine memory. Never expose BindingCall.
+type scopedCaller struct {
+	call   BindingCall
+	owner  C.uintptr_t
+	closed *atomic.Bool
+}
+
+func (s scopedCaller) Invoke(id uint64, args []scalar) (scalar, error) {
+	// Keep the ownership check and dispatch on one OS thread. Read the
+	// lease after checking thread identity in case the caller was suspended.
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+	if C.lb_thread() != s.owner || s.closed.Load() {
+		return scalar{}, unexpected()
+	}
+	return s.call.Invoke(id, args)
+}
+
+func unexpected() error {
+	return &binding.Failure{Status: 1, Language: "go", Code: "SIGNATURE", Message: "unexpected LaraBind binding result"}
+}
+
+func unpack(value *C.pb_value) (scalar, bool) {
+	tag := uint32(value.tag)
+	switch tag {
+	case C.PB_NULL:
+		return scalar{}, true
+	case C.PB_BOOL:
+		return scalar{Tag: tag, Data: C.scalar_bool(value) != 0}, true
+	case C.PB_I64:
+		return scalar{Tag: tag, Data: int64(C.pb_go_read_i64(value))}, true
+	case C.PB_F64:
+		return scalar{Tag: tag, Data: float64(C.scalar_float(value))}, true
+	case C.PB_BYTES:
+		span := C.scalar_span(value)
+		if span.len == 0 {
+			return scalar{Tag: tag, Data: []byte{}}, true
+		}
+		return scalar{Tag: tag, Data: C.GoBytes(unsafe.Pointer(span.data), C.int(span.len))}, true
+	case C.PB_TEXT:
+		return scalar{Tag: tag, Data: spanText(C.scalar_span(value))}, true
+	case C.PB_HANDLE:
+		return scalar{Tag: tag, Data: uint64(C.pb_go_read_handle(value))}, true
+	default:
+		return scalar{}, false
+	}
+}
+
+func spanText(span C.pb_span) string {
+	if span.len == 0 {
+		return ""
+	}
+	return C.GoStringN((*C.char)(unsafe.Pointer(span.data)), C.int(span.len))
+}
+
+// pack returns an independent C allocation for any variable-length value.
+func pack(value scalar) (C.pb_value, unsafe.Pointer) {
+	var integer int64
+	var floating float64
+	var bytes []byte
+	switch value.Tag {
+	case C.PB_BOOL:
+		if value.Data.(bool) {
+			integer = 1
+		}
+	case C.PB_I64:
+		integer = value.Data.(int64)
+	case C.PB_F64:
+		floating = value.Data.(float64)
+	case C.PB_TEXT:
+		bytes = []byte(value.Data.(string))
+	case C.PB_BYTES:
+		bytes = value.Data.([]byte)
+	case C.PB_HANDLE:
+		integer = int64(value.Data.(uint64))
+	}
+	var data unsafe.Pointer
+	if len(bytes) != 0 {
+		data = C.CBytes(bytes)
+	}
+	return C.make_scalar(C.uint32_t(value.Tag), C.int64_t(integer), C.double(floating), data, C.size_t(len(bytes))), data
+}
+
+func (call BindingCall) Invoke(id uint64, args []scalar) (scalar, error) {
+	values := make([]C.pb_value, len(args))
+	for i, arg := range args {
+		var allocation unsafe.Pointer
+		values[i], allocation = pack(arg)
+		defer C.free(allocation)
+	}
+	var result C.binding_result
+	defer C.free_binding_result(&result)
+	status := C.invoke_binding(call.state, call.engine, call.scope, C.uint64_t(id),
+		unsafe.SliceData(values), C.size_t(len(values)), &result)
+	if status != C.PB_OK {
+		if result.failure[0].data == nil {
+			return scalar{}, &binding.Failure{Status: uint32(status), Language: "host", Code: "ABI_STATUS", Message: fmt.Sprintf("invoke failed with ABI status %d", status)}
+		}
+		return scalar{}, &binding.Failure{Status: uint32(status), Language: spanText(result.failure[0]),
+			Code: spanText(result.failure[1]), Message: spanText(result.failure[2])}
+	}
+	if result.has_value == 0 {
+		return scalar{}, unexpected()
+	}
+	value, ok := unpack(&result.value)
+	if !ok {
+		return scalar{}, unexpected()
+	}
+	return value, nil
+}
+
+//export pb_generated_dispatch
+func pb_generated_dispatch(id C.uint64_t, state unsafe.Pointer, engine *C.pb_engine, scope C.uint64_t,
+	args *C.pb_value, count C.size_t, sink unsafe.Pointer,
+	emit C.pb_emit_value, failure C.pb_emit_error) (status C.pb_status) {
+	defer func() {
+		if recover() != nil {
+			status = C.pb_go_panic(sink, failure)
+		}
+	}()
+	values := make([]scalar, int(count))
+	for i, value := range unsafe.Slice(args, int(count)) {
+		var ok bool
+		values[i], ok = unpack(&value)
+		if !ok {
+			return C.PB_INVALID_ARGUMENT
+		}
+	}
+	closed := new(atomic.Bool)
+	defer closed.Store(true)
+	caller := scopedCaller{BindingCall{state, engine, scope}, C.lb_thread(), closed}
+	value, ok, err := generatedExport(uint64(id), values, caller)
+	if _, failed := err.(exportFailure); failed {
+		return C.report_go_error(sink, failure)
+	}
+	if f, ok := err.(*binding.Failure); ok {
+		cLang := C.CString(f.Language)
+		defer C.free(unsafe.Pointer(cLang))
+		cCode := C.CString(f.Code)
+		defer C.free(unsafe.Pointer(cCode))
+		cMsg := C.CString(f.Message)
+		defer C.free(unsafe.Pointer(cMsg))
+		return C.report_go_failure(sink, failure, C.pb_status(f.Status),
+			cLang, C.size_t(len(f.Language)),
+			cCode, C.size_t(len(f.Code)),
+			cMsg, C.size_t(len(f.Message)))
+	}
+	if err != nil {
+		return C.PB_INVALID_ARGUMENT
+	}
+	if !ok {
+		return C.PB_UNKNOWN_EXPORT
+	}
+	result, allocation := pack(value)
+	defer C.free(allocation)
+	return C.pb_go_emit_value(sink, emit, &result)
+}
+
+func main() {}

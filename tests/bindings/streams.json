@@ -1,0 +1,8 @@
+[
+  {"name":"rustBlocks","open":200,"pull":201,"close":202,"params":["i64"]},
+  {"name":"goBlocks","open":210,"pull":211,"close":212,"params":["i64"]},
+  {"name":"rustViaGo","open":200,"pull":214,"close":202,"params":["i64"]},
+  {"name":"goViaRust","open":210,"pull":204,"close":212,"params":["i64"]},
+  {"name":"iteratorViaRust","open":220,"pull":205,"close":222,"params":[]},
+  {"name":"iteratorViaGo","open":220,"pull":215,"close":222,"params":[]}
+]

@@ -1,0 +1,19 @@
+[package]
+name = "larabind-laravel-rust-probe"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+larabind-rust-adapter = { path = "../../../../adapters/rust" }
+laravel-rust = { version = "=0.3.0", default-features = false }
+
+[workspace]
+
+[profile.dev]
+debug = 0

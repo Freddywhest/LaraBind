@@ -1,0 +1,31 @@
+ARG GO_IMAGE=golang:1.27.5-trixie@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001
+ARG RUST_IMAGE=rust:1.100.1-trixie@sha256:df62ac7989cb1de3fe91497ed50fdb5148534baafcb75bdabef0a5f7b965f7a2
+ARG PHP_IMAGE=php:8.5.12-fpm-trixie@sha256:baf3ea13a8207fa18e1011bad1016e8b5e59fc974c6966d0efa6f36a16f875f0
+FROM ${GO_IMAGE} AS go
+FROM ${RUST_IMAGE} AS rust
+FROM ${PHP_IMAGE}
+
+COPY --from=go /usr/local/go /usr/local/go
+COPY --from=rust /usr/local/rustup /usr/local/rustup
+COPY --from=rust /usr/local/cargo/bin /usr/local/cargo/bin
+ENV PATH=/usr/local/cargo/bin:/usr/local/go/bin:$PATH \
+    RUSTUP_HOME=/usr/local/rustup \
+    CARGO_HOME=/tmp/larabind-cargo \
+    GOTOOLCHAIN=local
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends binutils libffi-dev python3 \
+    && if ! php -r 'exit(extension_loaded("ffi") ? 0 : 1);'; then docker-php-ext-install ffi; fi
+
+WORKDIR /work
+COPY --chown=www-data:www-data Cargo.toml Cargo.lock ./
+COPY --chown=www-data:www-data core core
+COPY --chown=www-data:www-data adapters adapters
+COPY --chown=www-data:www-data include include
+COPY --chown=www-data:www-data php-extension php-extension
+COPY --chown=www-data:www-data php-ffi php-ffi
+COPY --chown=www-data:www-data tests/abi tests/abi
+COPY --chown=www-data:www-data tests/interop tests/interop
+RUN chown www-data:www-data /work
+USER www-data
+CMD ["sh", "tests/interop/linux.sh"]

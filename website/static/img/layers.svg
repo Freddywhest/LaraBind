@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 290">
+<defs>
+ <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#87bace" opacity=".24"/></pattern>
+ <g id="chip" stroke-linejoin="round" stroke-width="1.5">
+ <path d="M30 62 150 4l120 58v17l-120 59L30 79Z" fill="currentColor" fill-opacity=".2"/>
+ <path d="m30 62 120 59 120-59L150 4Z" fill="#112b40"/>
+ <path d="m150 121v17M48 62l102 50 102-50-102-49Z" fill="none" opacity=".48"/>
+ <path d="M52 77v8m7-5v8m7-4v7m7-4v8m7-4v7" stroke-width="3"/>
+ </g>
+</defs>
+<path fill="url(#grid)" d="M0 0h300v290H0z"/>
+<g font-family="monospace" text-anchor="middle" font-size="21" font-weight="bold" letter-spacing="2">
+<g transform="translate(0 143)" color="#73d4ff"><use href="#chip" stroke="currentColor"/><text x="150" y="109" fill="currentColor">Go</text></g>
+<g transform="translate(0 73)" color="#ffb678"><use href="#chip" stroke="currentColor"/><text x="150" y="109" fill="currentColor">Rust</text></g>
+<g transform="translate(0 3)" color="#55e8ca"><use href="#chip" stroke="currentColor"/><text x="150" y="70" fill="currentColor" font-size="30">PHP</text></g>
+</g></svg>

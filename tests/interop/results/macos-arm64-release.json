@@ -1,0 +1,81 @@
+{
+  "profile": "release",
+  "layouts": {
+    "aggregate": {
+      "build_seconds": [
+        3.422,
+        2.662
+      ],
+      "artifacts": [
+        {
+          "name": "go.dylib",
+          "bytes": 1380690,
+          "defined_global_symbols": 43,
+          "sha256": "3901e02581364b40f09131835b862d1be540eefcef2636f7caa55f59f50b30ac"
+        },
+        {
+          "name": "rust.dylib",
+          "bytes": 429536,
+          "defined_global_symbols": 1,
+          "sha256": "a479f1e4f679c766c70f8ea914195ba5edcc2cd40e333c06d7aa7332f3c58d87"
+        }
+      ],
+      "cli": {
+        "extension": {
+          "samples": 12,
+          "median_load_ms": 2.142,
+          "median_peak_rss_mib": 29.922
+        },
+        "ffi": {
+          "samples": 12,
+          "median_load_ms": 1.964,
+          "median_peak_rss_mib": 29.891
+        }
+      }
+    },
+    "split": {
+      "build_seconds": [
+        3.71,
+        3.065
+      ],
+      "artifacts": [
+        {
+          "name": "go-secondary.dylib",
+          "bytes": 1380674,
+          "defined_global_symbols": 43,
+          "sha256": "e8769f5a4ff9a00b443ce8034aa6df444a2c5a6e3e189208b1c389cbef2b087e"
+        },
+        {
+          "name": "go.dylib",
+          "bytes": 1380722,
+          "defined_global_symbols": 43,
+          "sha256": "55c399b99bc2d9bcab9b5a87f004f5374d8ebadb9a1868b95adec2ba4535af90"
+        },
+        {
+          "name": "rust-secondary.dylib",
+          "bytes": 389696,
+          "defined_global_symbols": 1,
+          "sha256": "0a8e1a52728af63d926b1e5f0f0c267943a44b4e2420d10a516338dd7f1228f3"
+        },
+        {
+          "name": "rust.dylib",
+          "bytes": 429296,
+          "defined_global_symbols": 1,
+          "sha256": "d7b5342a3c7b1b03d4c05e13de5edd5d3c42d39d457c84a1eedbce8fc85abee5"
+        }
+      ],
+      "cli": {
+        "extension": {
+          "samples": 12,
+          "median_load_ms": 4.16,
+          "median_peak_rss_mib": 33.289
+        },
+        "ffi": {
+          "samples": 12,
+          "median_load_ms": 3.958,
+          "median_peak_rss_mib": 33.383
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "project": "project.json",
+  "output": "dist/larabind",
+  "php_bootstrap": "vendor/autoload.php",
+  "rust_manifest": "rust/Cargo.toml",
+  "go_module": "go",
+  "extension": "/opt/larabind/lib/larabind.so",
+  "modes": {"rust": "official", "go": "plain"},
+  "worker_budget": 8,
+  "worker_count": 2,
+  "watch": ["app", "rust/src", "go"],
+  "worker": ["php", "-d", "extension=/opt/larabind/lib/larabind.so", "dev-worker.php"],
+  "release": true
+}

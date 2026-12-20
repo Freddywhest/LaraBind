@@ -1,0 +1,39 @@
+{
+    "name": "roddy/larabind",
+    "description": "Laravel integration for the LaraBind in-process native interoperability engine",
+    "license": "MIT",
+    "require": {
+        "php": "^8.5",
+        "laravel/framework": "^13.46",
+        "symfony/process": "^7.4 || ^8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "LaraBind\\Laravel\\": "integrations/laravel/"
+        },
+        "files": [
+            "adapters/php/Runtime.php",
+            "adapters/php/Bundle.php",
+            "adapters/php/ChunkPump.php",
+            "adapters/php/NativeStream.php",
+            "php-extension/ExtensionBackend.php",
+            "php-ffi/FfiBackend.php"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "LaraBind\\Laravel\\LaraBindServiceProvider"
+            ]
+        }
+    },
+    "archive": {
+        "exclude": [
+            "/tests",
+            "/website",
+            "/target",
+            "/.github",
+            "/tools/bindings/*/target"
+        ]
+    }
+}

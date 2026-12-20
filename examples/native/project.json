@@ -1,0 +1,11 @@
+{
+  "php": ["app/Services/PricingService.php", "app/Dto/OrderDto.php"],
+  "rust": [
+    {"crate": "app_rust", "path": "rust/src/lib.rs"}
+  ],
+  "go": ["go/internal/geo"],
+  "exclude": [
+    "php:App\\Internal\\*",
+    "rust:app_rust:internal::*"
+  ]
+}

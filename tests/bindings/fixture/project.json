@@ -1,0 +1,6 @@
+{
+  "php": ["service.php"],
+  "rust": [{"crate": "demo", "path": "rust/lib.rs"}],
+  "go": ["go/app"],
+  "exclude": ["php:Demo\\ConfiguredOut", "rust:demo:configured_out", "go:*:ConfiguredOut"]
+}
